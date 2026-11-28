@@ -2,6 +2,8 @@
 
 The public landing page lives at `/`. The founder workspace lives at `/app` and uses the existing FastAPI authentication and opportunity pipeline. The legacy HTML entry point remains available on FastAPI.
 
+See the [visual system](DESIGN.md), [design research](../docs/design-research.md), and [browser verification](../docs/design-qa.md) for the redesign handoff.
+
 ## Local development
 
 From the repository root, start FastAPI in one PowerShell terminal.
