@@ -123,7 +123,7 @@ export default function Workspace() {
       {authError && <p role="alert" className="error-text">{authError}</p>}
     </section>}
     {user && <section className="workspace-panel" aria-labelledby="profile-title">
-      <div className="flex flex-wrap justify-between gap-3"><h2 id="profile-title">Founder profile</h2><button className="button button-small button-outline" disabled={busy} onClick={signOut}>Sign out</button></div>
+      <div className="flex flex-wrap justify-between gap-3"><h2 id="profile-title">Founder profile</h2><button className="button button-outline" disabled={busy} onClick={signOut}>Sign out</button></div>
       <form className="mt-4 grid gap-4 md:grid-cols-2" onSubmit={(event) => { event.preventDefault(); void run(profile, false); }}>
         <label className="field">Founder name<input required maxLength={100} value={profile.founder_name} onChange={(event) => update("founder_name", event.target.value)} /></label>
         <label className="field">Market category<select value={profile.category} onChange={(event) => update("category", event.target.value)}>{categories.map((category) => <option key={category} value={category} className="capitalize">{label(category)}</option>)}</select></label>

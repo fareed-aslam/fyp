@@ -32,12 +32,12 @@ export function RecallTimer() {
     <p className="study-time" role="timer">{minutes}:{seconds}</p>
     {remaining === 0 && <p className="lesson-note" role="status">Time is up. Try recalling the framework from memory.</p>}
     <div className="study-actions">
-      <button className="button button-small button-primary" type="button" disabled={deadline !== null || remaining === 0} onClick={() => setDeadline(Date.now() + remaining * 1000)}>Start</button>
-      <button className="button button-small button-outline" type="button" disabled={deadline === null} onClick={() => {
+      <button className="button button-primary" type="button" disabled={deadline !== null || remaining === 0} onClick={() => setDeadline(Date.now() + remaining * 1000)}>Start</button>
+      <button className="button button-outline" type="button" disabled={deadline === null} onClick={() => {
         if (deadline !== null) setRemaining(secondsUntil(deadline));
         setDeadline(null);
       }}>Pause</button>
-      <button className="button button-small button-outline" type="button" onClick={() => {
+      <button className="button button-outline" type="button" onClick={() => {
         setDeadline(null);
         setRemaining(sessionLength);
       }}>Reset</button>
@@ -73,9 +73,9 @@ export function RecallDeck() {
       <div className="recall-answer" id="recall-answer" hidden={!isRevealed}><strong>Answer</strong><p>{card.answer}</p></div>
     </div>
     <div className="recall-controls">
-      <button className="button button-small button-outline" type="button" onClick={() => move(-1)}>Previous</button>
+      <button className="button button-outline" type="button" onClick={() => move(-1)}>Previous</button>
       <div className="recall-dots" aria-hidden="true">{flashcards.map((entry, position) => <span key={entry.question} data-current={index === position} data-seen={revealed.has(position)} />)}</div>
-      <button className="button button-small button-outline" type="button" onClick={() => move(1)}>Next</button>
+      <button className="button button-outline" type="button" onClick={() => move(1)}>Next</button>
     </div>
   </div>;
 }

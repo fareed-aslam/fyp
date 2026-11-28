@@ -187,8 +187,8 @@ export function SiteHeader({ reduce = false, isLanding = true }: { reduce?: bool
         <a className="nav-section-link" href={sectionHref("#workflow", isLanding)} onClick={close}>How it works</a>
       </div>
       <div className="nav-actions">
-        <a href={sectionHref("#evidence", isLanding)} className="button button-soft button-small nav-preview" onClick={close}>View example</a>
-        <Link href="/app" className="button button-primary button-small nav-cta" aria-label="Open workspace"><span><span className="nav-cta-verb">Open </span>workspace</span></Link>
+        <a href={sectionHref("#evidence", isLanding)} className="button button-soft nav-preview" onClick={close}>View example</a>
+        <Link href="/app" className="button button-primary nav-cta" aria-label="Open workspace"><span><span className="nav-cta-verb">Open </span>workspace</span></Link>
       </div>
     </nav>
   </header>;

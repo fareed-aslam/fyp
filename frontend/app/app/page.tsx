@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function WorkspacePage() {
   return <>
-    <header className="site-header"><nav className="shell nav-inner" aria-label="Workspace navigation"><Brand/><Link href="/" className="button button-small button-outline">Back to home</Link></nav></header>
+    <header className="site-header"><nav className="shell nav-inner" aria-label="Workspace navigation"><Brand/><Link href="/" className="button button-outline">Back to home</Link></nav></header>
     <main className="shell workspace">
       <div className="eyebrow">Opportunity discovery</div>
       <h1>Founder workspace</h1>
