@@ -8,7 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BookOpen, BriefcaseBusiness, Check, ChevronDown, CircleHelp, Compass, FileText, Layers3, Menu, MessageSquare, PanelTop, Search, Star, X } from "lucide-react";
 
 const signals = [
-  { icon: MessageSquare, type: "Forum", title: "Intake lives in email", color: "mint", phase: "Before the handoff", note: "Project details arrive across separate threads. The account lead has to pull them together before work can start.", implication: "Give the buyer a single intake checklist before kickoff." },
+  { icon: MessageSquare, type: "Forum", title: "Intake lives in email", color: "peach", phase: "Before the handoff", note: "Project details arrive across separate threads. The account lead has to pull them together before work can start.", implication: "Give the buyer a single intake checklist before kickoff." },
   { icon: Star, type: "Product review", title: "Approvals are hard to track", color: "iris", phase: "After the handoff", note: "Teams can see when a file was uploaded, but still follow up manually to find out who approved it.", implication: "Build approval ownership and reminders into the offer." },
   { icon: BriefcaseBusiness, type: "Job posting", title: "Coordinators chase missing files", color: "sand", phase: "During the handoff", note: "The work includes tracking client assets and reminding multiple people to send the right documents.", implication: "Remove recurring follow-up work from the delivery process." },
   { icon: FileText, type: "Industry report", title: "Repeated steps slow delivery", color: "blue", phase: "Across the workflow", note: "Standardizing routine onboarding work can make handoffs easier to measure and improve.", implication: "Start with one repeatable onboarding flow and measure turnaround." },
@@ -27,7 +27,7 @@ const questions = [
 ];
 
 export function Brand() {
-  return <Link href="/" className="brand"><span className="brand-mark"><Compass size={20} strokeWidth={2.35} /></span>Agentic<span className="brand-os">OS</span></Link>;
+  return <Link href="/" className="brand"><span className="brand-mark"><Compass size={17} strokeWidth={2.25} /></span><span>Agentic OS</span></Link>;
 }
 
 function EvidencePreview({ reduce }: { reduce: boolean }) {
@@ -104,7 +104,7 @@ export default function Landing() {
         <button ref={menuButton} className="menu-btn" type="button" aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} aria-controls="site-links" onClick={() => setMenu(!menu)}>{menu ? <X size={21} /> : <Menu size={21} />}</button>
         <div id="site-links" className={`nav-links ${menu ? "is-open" : ""}`}>
           <a href="#workflow" onClick={() => setMenu(false)}>How it works</a>
-          <a href="#evidence" onClick={() => setMenu(false)}>Evidence preview</a>
+          <a href="#evidence" onClick={() => setMenu(false)}>Product preview</a>
           <a href="/learning">Learning module</a>
         </div>
         <Link href="/app" className="button button-primary button-small nav-cta" aria-label="Open workspace"><span><span className="nav-cta-verb">Open </span>workspace</span></Link>
@@ -116,7 +116,7 @@ export default function Landing() {
         <div aria-hidden="true" className="hero-field" />
         <div className="shell">
           <motion.div className="hero-copy" initial={reducedMotion ? false : { y: 12 }} animate={{ y: 0 }} transition={{ duration: reducedMotion ? 0 : 0.5, ease: "easeOut" }}>
-            <h1 id="hero-title">Turn your skills into<br className="hero-break" /> a business opportunity.</h1>
+            <h1 id="hero-title">Find a business idea<br className="hero-break" /> worth testing.</h1>
             <p>Find buyer problems you can solve, shape an offer around the evidence, and decide what to build first.</p>
             <div className="hero-actions flex flex-wrap justify-center gap-2.5">
               <Link href="/app" className="button button-primary">Start an analysis</Link>
@@ -145,7 +145,7 @@ export default function Landing() {
       <section className="decision" aria-labelledby="decision-title">
         <div className="shell decision-inner">
           <div data-reveal>
-            <h2 id="decision-title">Make your next decision with the evidence in front of you.</h2>
+            <h2 id="decision-title">Put your next decision in writing.</h2>
             <p>Review the trade-offs and approve the checkpoint to generate your Founder Decision Memo.</p>
             <Link href="/app" className="button button-accent">Open founder workspace</Link>
           </div>
