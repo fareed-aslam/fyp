@@ -280,3 +280,43 @@ h1, .section h2, .decision h2 { line-height: 1.02; letter-spacing: -.06em; }
 @media (prefers-reduced-motion: reduce) {
   .hero-copy > *, .workflow-body, .nav-panel { transform: none !important; opacity: 1 !important; }
 }
+
+.site-header {
+  background: rgb(250 248 247 / .72);
+  border-bottom: 1px solid rgb(230 215 207 / .72);
+  backdrop-filter: blur(17px) saturate(155%);
+}
+.landing .site-header { border-bottom: 1px solid rgb(230 215 207 / .62); }
+.landing .site-header[data-compact="true"] { backdrop-filter: none; border-color: transparent; }
+.landing .site-header[data-compact="true"] .nav-inner {
+  background: rgb(250 248 247 / .74);
+  border-color: rgb(226 208 199 / .72);
+  backdrop-filter: blur(18px) saturate(150%);
+}
+.button {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  --sweep-color: rgb(179 105 88 / .24);
+}
+.button-primary { --sweep-color: rgb(255 242 236 / .28); }
+.button::after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  inset: -45% auto -45% -58%;
+  width: 48%;
+  background: linear-gradient(90deg, transparent, var(--sweep-color), transparent);
+  transform: translateX(0) skewX(-22deg);
+  pointer-events: none;
+}
+@keyframes button-skew-sweep {
+  to { transform: translateX(355%) skewX(-22deg); }
+}
+.button:not(:disabled):focus-visible::after { animation: button-skew-sweep .55s ease-out both; }
+@media (hover: hover) {
+  .button:not(:disabled):hover::after { animation: button-skew-sweep .55s ease-out both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button::after { display: none; }
+}

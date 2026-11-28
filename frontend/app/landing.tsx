@@ -133,7 +133,11 @@ function WorkflowShowcase({ reduce }: { reduce: boolean }) {
   </section>;
 }
 
-function SiteHeader({ reduce }: { reduce: boolean }) {
+function sectionHref(href: string, isLanding: boolean) {
+  return !isLanding && href.startsWith("#") ? `/${href}` : href;
+}
+
+export function SiteHeader({ reduce = false, isLanding = true }: { reduce?: boolean; isLanding?: boolean }) {
   const menuButton = useRef<HTMLButtonElement>(null);
   const groupButtons = useRef<(HTMLButtonElement | null)[]>([]);
   const [menu, setMenu] = useState(false);
@@ -174,7 +178,7 @@ function SiteHeader({ reduce }: { reduce: boolean }) {
           </button>
           <div id={`nav-panel-${index}`} hidden={group !== index}>
             {group === index && <motion.div className="nav-panel" initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduce ? 0 : 0.16 }}>
-              {links.map(({ icon: Icon, href, title, text }) => <a className="nav-panel-link" href={href} key={href} onClick={close}>
+              {links.map(({ icon: Icon, href, title, text }) => <a className="nav-panel-link" href={sectionHref(href, isLanding)} key={href} onClick={close}>
                 <span className="nav-panel-icon"><Icon size={18} /></span><span><strong>{title}</strong><small>{text}</small></span>
               </a>)}
             </motion.div>}
@@ -182,21 +186,21 @@ function SiteHeader({ reduce }: { reduce: boolean }) {
         </div>)}
       </div>
       <div className="nav-actions">
-        <a href="#evidence" className="button button-soft button-small nav-preview" onClick={close}>View example</a>
+        <a href={sectionHref("#evidence", isLanding)} className="button button-soft button-small nav-preview" onClick={close}>View example</a>
         <Link href="/app" className="button button-primary button-small nav-cta" aria-label="Open workspace"><span><span className="nav-cta-verb">Open </span>workspace</span></Link>
       </div>
     </nav>
   </header>;
 }
 
-function SiteFooter() {
+export function SiteFooter({ isLanding = true }: { isLanding?: boolean } = {}) {
   return <footer className="footer">
     <div className="shell footer-inner" data-reveal>
       <div className="footer-brand"><Brand /><p>Opportunity discovery for early-stage founders.</p></div>
       <nav className="footer-nav" aria-label="Footer navigation">
         {navGroups.map(({label, links}) => <div className="footer-group" key={label}>
           <strong>{label}</strong>
-          {links.map(({href, title}) => <a href={href} key={href}>{title}</a>)}
+          {links.map(({href, title}) => <a href={sectionHref(href, isLanding)} key={href}>{title}</a>)}
         </div>)}
         <div className="footer-group"><strong>Get started</strong><Link href="/app">Founder workspace</Link></div>
       </nav>

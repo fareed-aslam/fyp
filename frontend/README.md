@@ -24,7 +24,7 @@ Open http://localhost:3000. The current backend has a seeded local demo account 
 
 ## Configuration
 
-Next.js forwards `/api/v1/*` and `/learning` to FastAPI at `http://127.0.0.1:8000`. Copy `.env.example` to `.env.local` to use a different backend. Set `SITE_URL` to the public origin before building for deployment. The workspace is marked `noindex`.
+Next.js forwards `/api/v1/*` to FastAPI at `http://127.0.0.1:8000`. The public learning module at `/learning` runs in Next.js. Copy `.env.example` to `.env.local` to use a different backend. Set `SITE_URL` to the public origin before building for deployment. The workspace is marked `noindex`.
 
 The Google and GitHub demo buttons use FastAPI's existing OAuth sandbox when provider credentials are absent. For production, the backend needs its provider callback and browser session handoff configured and verified. Its current callback implements Google's real token exchange and omits GitHub's. Password authentication and the pipeline use the same-origin Next.js rewrites.
 
