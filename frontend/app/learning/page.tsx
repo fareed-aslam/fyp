@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SiteFooter, SiteHeader } from "../../components/site-shell";
 import Lesson from "./lesson";
-import { RecallTimer } from "./study-tools";
+import { BookOpen } from "lucide-react";
 import "./learning.css";
 
 const title = "Building Businesses Around Fundamental Human Needs";
@@ -21,29 +21,34 @@ const topics = [
   ["#journal", "Journal exercise"],
 ];
 
+const levels = ["Physiological", "Safety", "Love & belonging", "Esteem", "Self-actualization"];
+
 export default function LearningPage() {
   return <div className="landing learning-page">
     <a href="#main" className="skip-link">Skip to content</a>
     <SiteHeader isLanding={false} />
     <main id="main">
       <header className="learning-hero">
-        <div className="shell">
-          <p className="learning-kicker">Learning module</p>
-          <h1>{title}</h1>
-          <p>Every successful business starts by solving a problem. Technology and trends change, but many human needs remain constant. Maslow’s hierarchy offers a framework for understanding those needs and why certain markets stay relevant.</p>
-          <a href="#needs" className="button button-primary">Start the lesson</a>
+        <div className="shell learning-hero-grid">
+          <div className="learning-intro">
+            <p className="learning-kicker"><BookOpen size={15} /> Learning module</p>
+            <h1>{title}</h1>
+            <p>Use Maslow’s hierarchy to understand why certain markets endure and how a specific need can become a business offer.</p>
+            <div className="learning-actions">
+              <a href="#needs" className="button button-primary">Start the lesson</a>
+              <a href="#recall" className="button button-outline">Practice with flashcards</a>
+            </div>
+          </div>
+          <figure className="learning-map">
+            <figcaption><strong>Maslow’s hierarchy</strong><span>From basic needs to personal growth</span></figcaption>
+            <ol>{levels.map((level) => <li key={level}>{level}</li>)}</ol>
+          </figure>
         </div>
       </header>
-      <div className="shell lesson-layout">
-        <aside className="lesson-sidebar">
-          <nav aria-label="Lesson contents">
-            <h2>In this lesson</h2>
-            {topics.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
-          </nav>
-          <RecallTimer />
-        </aside>
-        <Lesson />
-      </div>
+      <nav className="lesson-chapters" aria-label="Lesson contents">
+        <div className="shell">{topics.map(([href, label]) => <a key={href} href={href}>{label}</a>)}</div>
+      </nav>
+      <div className="shell lesson-layout"><Lesson /></div>
     </main>
     <SiteFooter isLanding={false} />
   </div>;

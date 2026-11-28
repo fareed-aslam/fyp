@@ -1,33 +1,35 @@
-import { RecallDeck } from "./study-tools";
+import { RecallDeck, RecallTimer } from "./study-tools";
 
 export default function Lesson() {
   return <article className="lesson-content">
     <section id="needs" className="lesson-section">
       <h2>Maslow's Hierarchy of Needs</h2>
-      <div className="need">
-        <div className="need-num">I</div>
-        <h3>Physiological Needs</h3>
-        <p>The basic requirements for survival: <strong>food, water, warmth, sleep, and air.</strong></p>
-      </div>
-      <div className="need">
-        <div className="need-num">II</div>
-        <h3>Safety Needs</h3>
-        <p>The desire for <strong>security, stability, financial protection, health, and a safe environment.</strong></p>
-      </div>
-      <div className="need">
-        <div className="need-num">III</div>
-        <h3>Love &amp; Belonging</h3>
-        <p>The need for <strong>friendship, family, intimacy, community, and meaningful connection.</strong></p>
-      </div>
-      <div className="need">
-        <div className="need-num">IV</div>
-        <h3>Esteem</h3>
-        <p>The desire for <strong>self-respect, achievement, recognition, confidence, status, and independence.</strong></p>
-      </div>
-      <div className="need">
-        <div className="need-num">V</div>
-        <h3>Self-Actualization</h3>
-        <p>The desire to <strong>reach one's potential through personal growth, creativity, learning, and meaningful goals.</strong></p>
+      <div className="lesson-needs">
+        <div className="need">
+          <div className="need-num">I</div>
+          <h3>Physiological Needs</h3>
+          <p>The basic requirements for survival: <strong>food, water, warmth, sleep, and air.</strong></p>
+        </div>
+        <div className="need">
+          <div className="need-num">II</div>
+          <h3>Safety Needs</h3>
+          <p>The desire for <strong>security, stability, financial protection, health, and a safe environment.</strong></p>
+        </div>
+        <div className="need">
+          <div className="need-num">III</div>
+          <h3>Love &amp; Belonging</h3>
+          <p>The need for <strong>friendship, family, intimacy, community, and meaningful connection.</strong></p>
+        </div>
+        <div className="need">
+          <div className="need-num">IV</div>
+          <h3>Esteem</h3>
+          <p>The desire for <strong>self-respect, achievement, recognition, confidence, status, and independence.</strong></p>
+        </div>
+        <div className="need">
+          <div className="need-num">V</div>
+          <h3>Self-Actualization</h3>
+          <p>The desire to <strong>reach one's potential through personal growth, creativity, learning, and meaningful goals.</strong></p>
+        </div>
       </div>
       <p>These fundamental needs create enduring markets such as <strong>wealth, health, and relationships</strong>— markets that remain relevant regardless of changing technology or trends.</p>
     </section>
@@ -83,7 +85,10 @@ export default function Lesson() {
     <section className="lesson-section" id="recall">
       <h2>Active Recall Flashcards</h2>
       <p>Read the prompt, retrieve the answer from memory, then reveal the answer. Use the buttons to move through the deck.</p>
-      <RecallDeck />
+      <div className="lesson-practice">
+        <RecallTimer />
+        <RecallDeck />
+      </div>
     </section>
     <section id="journal" className="lesson-section lesson-journal">
       <h2>Journal it</h2>
