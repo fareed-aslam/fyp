@@ -15,10 +15,46 @@ const signals = [
 ];
 
 const steps = [
-  { icon: Layers3, title: "Map your strengths", text: "Start with your skills, background, time, and budget. The pipeline finds capabilities that can work together." },
-  { icon: Search, title: "Compare buyer evidence", text: "Review where buyers get stuck and what they're already doing to solve the problem." },
-  { icon: FileText, title: "Shape an offer", text: "See which outcome to sell, what could make it hard to deliver, and how to test the offer." },
+  {
+    icon: Layers3, label: "Founder fit", title: "Start with what you can build.",
+    text: "Enter your experience, skills, and constraints. The pipeline groups related capabilities and shows where they fit together.",
+    panel: "Founder profile", sample: "Automation engineer",
+    rows: [["Skills", "Python, FastAPI, n8n"], ["Capacity", "15 hours per week"], ["Starting budget", "$500"]],
+  },
+  {
+    icon: Search, label: "Buyer evidence", title: "Find the problem buyers keep running into.",
+    text: "Compare signals from forums, reviews, job postings, and industry reports. See where the buyer gets stuck during a workflow.",
+    panel: "Buyer obstacle chain", sample: "Agency onboarding",
+    rows: [["Before", "Intake details arrive in separate threads"], ["During", "Missing files delay the handoff"], ["After", "Approvals need manual follow-up"]],
+  },
+  {
+    icon: FileText, label: "Offer design", title: "Turn the research into an offer.",
+    text: "Define an outcome you can deliver. Use the offer diagnosis and your constraints to choose a small test.",
+    panel: "Sample product suite", sample: "Client onboarding kit",
+    rows: [["Lead magnet", "Intake checklist"], ["Core offer", "Onboarding setup sprint"], ["Recurring support", "Workflow maintenance"]],
+  },
 ];
+
+const productLinks = [
+  { icon: PanelTop, href: "#evidence", title: "Product preview", text: "Explore a sample buyer signal." },
+  { icon: Layers3, href: "#workflow", title: "How it works", text: "Follow the research from skills to offer." },
+  { icon: FileText, href: "#decision", title: "Founder memo", text: "See how the approval checkpoint works." },
+];
+
+const resourceLinks = [
+  { icon: BookOpen, href: "/learning", title: "Learning module", text: "Learn how to frame a business opportunity." },
+  { icon: CircleHelp, href: "#faq", title: "FAQ", text: "Find out what to bring to your first run." },
+];
+
+const navGroups = [
+  { label: "Product", links: productLinks },
+  { label: "Resources", links: resourceLinks },
+];
+
+const enter = {
+  from: { opacity: 0.6, y: 14 },
+  to: { opacity: 1, y: 0 },
+};
 
 const questions = [
   ["What do I need for an analysis?", "A short bio, a list of skills, a market category, and an estimate of the time and budget you can commit."],
@@ -65,11 +101,113 @@ function EvidencePreview({ reduce }: { reduce: boolean }) {
   </div>;
 }
 
+function WorkflowShowcase({ reduce }: { reduce: boolean }) {
+  const [selected, setSelected] = useState(0);
+  const stage = steps[selected];
+
+  return <section className="section shell workflow" id="workflow" aria-labelledby="workflow-title">
+    <div className="workflow-intro" data-reveal>
+      <h2 id="workflow-title">From founder skills to an offer you can test.</h2>
+      <p>See how Agentic OS builds a case across three stages.</p>
+    </div>
+    <div className="workflow-controls" role="group" aria-label="Explore workflow stages" data-reveal>
+      {steps.map(({ icon: Icon, label }, index) => <button className="workflow-control" key={label} type="button" aria-pressed={selected === index} onClick={() => setSelected(index)}>
+        <Icon size={16} aria-hidden="true" /> {label}
+      </button>)}
+    </div>
+    <div className="workflow-showcase" data-reveal>
+      <motion.div key={stage.label} className="workflow-body" initial={reduce ? false : enter.from} animate={enter.to} transition={{ duration: reduce ? 0 : 0.24 }}>
+        <div className="workflow-copy">
+          <h3>{stage.title}</h3>
+          <p>{stage.text}</p>
+        </div>
+        <div className="workflow-canvas">
+          <div className="workflow-document">
+            <div className="workflow-document-top"><stage.icon size={18} />{stage.panel}<span>Example</span></div>
+            <strong className="workflow-document-title">{stage.sample}</strong>
+            <dl>{stage.rows.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+          </div>
+        </div>
+      </motion.div>
+    </div>
+  </section>;
+}
+
+function SiteHeader({ reduce }: { reduce: boolean }) {
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const groupButtons = useRef<(HTMLButtonElement | null)[]>([]);
+  const [menu, setMenu] = useState(false);
+  const [group, setGroup] = useState<number>();
+  const [compact, setCompact] = useState(false);
+
+  useEffect(() => {
+    const measure = () => setCompact(window.scrollY > 96);
+    measure();
+    window.addEventListener("scroll", measure, { passive: true });
+    return () => window.removeEventListener("scroll", measure);
+  }, []);
+
+  function close() {
+    setGroup(undefined);
+    setMenu(false);
+  }
+
+  return <header className="site-header" data-compact={compact}>
+    <nav className="shell nav-inner" aria-label="Main navigation" onBlur={(event) => {
+      if (!event.currentTarget.contains(event.relatedTarget)) close();
+    }} onKeyDown={(event) => {
+      if (event.key !== "Escape") return;
+      if (group !== undefined) {
+        setGroup(undefined);
+        groupButtons.current[group]?.focus();
+      } else if (menu) {
+        close();
+        menuButton.current?.focus();
+      }
+    }}>
+      <Brand />
+      <button ref={menuButton} className="menu-btn" type="button" aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} aria-controls="site-links" onClick={() => { setGroup(undefined); setMenu(!menu); }}>{menu ? <X size={21} /> : <Menu size={21} />}</button>
+      <div id="site-links" className={`nav-links ${menu ? "is-open" : ""}`}>
+        {navGroups.map(({ label, links }, index) => <div className="nav-group" key={label}>
+          <button ref={(element) => { groupButtons.current[index] = element; }} type="button" className="nav-trigger" aria-expanded={group === index} aria-controls={`nav-panel-${index}`} onClick={() => setGroup(group === index ? undefined : index)}>
+            {label} <ChevronDown size={14} aria-hidden="true" />
+          </button>
+          <div id={`nav-panel-${index}`} hidden={group !== index}>
+            {group === index && <motion.div className="nav-panel" initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduce ? 0 : 0.16 }}>
+              {links.map(({ icon: Icon, href, title, text }) => <a className="nav-panel-link" href={href} key={href} onClick={close}>
+                <span className="nav-panel-icon"><Icon size={18} /></span><span><strong>{title}</strong><small>{text}</small></span>
+              </a>)}
+            </motion.div>}
+          </div>
+        </div>)}
+      </div>
+      <div className="nav-actions">
+        <a href="#evidence" className="button button-soft button-small nav-preview" onClick={close}>View example</a>
+        <Link href="/app" className="button button-primary button-small nav-cta" aria-label="Open workspace"><span><span className="nav-cta-verb">Open </span>workspace</span></Link>
+      </div>
+    </nav>
+  </header>;
+}
+
+function SiteFooter() {
+  return <footer className="footer">
+    <div className="shell footer-inner" data-reveal>
+      <div className="footer-brand"><Brand /><p>Opportunity discovery for early-stage founders.</p></div>
+      <nav className="footer-nav" aria-label="Footer navigation">
+        {navGroups.map(({label, links}) => <div className="footer-group" key={label}>
+          <strong>{label}</strong>
+          {links.map(({href, title}) => <a href={href} key={href}>{title}</a>)}
+        </div>)}
+        <div className="footer-group"><strong>Get started</strong><Link href="/app">Founder workspace</Link></div>
+      </nav>
+    </div>
+    <div className="shell footer-base"><span>Agentic Entrepreneur OS</span><span>FAST NUCES Karachi &middot; Final Year Project</span></div>
+  </footer>;
+}
+
 export default function Landing() {
   const root = useRef<HTMLDivElement>(null);
-  const menuButton = useRef<HTMLButtonElement>(null);
   const reducedMotion = Boolean(useReducedMotion());
-  const [menu, setMenu] = useState(false);
 
   useEffect(() => {
     const oauth = new URLSearchParams(window.location.search).get("oauth_token");
@@ -85,7 +223,7 @@ export default function Landing() {
     gsap.registerPlugin(ScrollTrigger);
     const context = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((item) => {
-        gsap.from(item, { y: 14, opacity: 0.82, duration: 0.48, ease: "power2.out", scrollTrigger: { trigger: item, start: "top 92%", once: true } });
+        gsap.from(item, { y: 22, opacity: 0.45, duration: 0.62, ease: "power2.out", scrollTrigger: { trigger: item, start: "top 94%", once: true } });
       });
     }, root);
     return () => context.revert();
@@ -93,56 +231,31 @@ export default function Landing() {
 
   return <div ref={root} className="landing">
     <a href="#main" className="skip-link">Skip to content</a>
-    <header className="site-header">
-      <nav className="shell nav-inner" aria-label="Main navigation" onKeyDown={(event) => {
-        if (event.key === "Escape" && menu) {
-          setMenu(false);
-          menuButton.current?.focus();
-        }
-      }}>
-        <Brand />
-        <button ref={menuButton} className="menu-btn" type="button" aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} aria-controls="site-links" onClick={() => setMenu(!menu)}>{menu ? <X size={21} /> : <Menu size={21} />}</button>
-        <div id="site-links" className={`nav-links ${menu ? "is-open" : ""}`}>
-          <a href="#workflow" onClick={() => setMenu(false)}>How it works</a>
-          <a href="#evidence" onClick={() => setMenu(false)}>Product preview</a>
-          <a href="/learning">Learning module</a>
-        </div>
-        <Link href="/app" className="button button-primary button-small nav-cta" aria-label="Open workspace"><span><span className="nav-cta-verb">Open </span>workspace</span></Link>
-      </nav>
-    </header>
+    <SiteHeader reduce={reducedMotion} />
 
     <main id="main">
       <section className="hero" aria-labelledby="hero-title">
         <div aria-hidden="true" className="hero-field" />
         <div className="shell">
-          <motion.div className="hero-copy" initial={reducedMotion ? false : { y: 12 }} animate={{ y: 0 }} transition={{ duration: reducedMotion ? 0 : 0.5, ease: "easeOut" }}>
-            <h1 id="hero-title">Find a business idea<br className="hero-break" /> worth testing.</h1>
-            <p>Find buyer problems you can solve, shape an offer around the evidence, and decide what to build first.</p>
-            <div className="hero-actions flex flex-wrap justify-center gap-2.5">
+          <motion.div className="hero-copy" initial={reducedMotion ? false : "from"} animate="to" variants={{ from: {}, to: { transition: { staggerChildren: reducedMotion ? 0 : 0.09 } } }}>
+            <motion.h1 id="hero-title" variants={enter}>Find a business idea<br className="hero-break" /> worth testing.</motion.h1>
+            <motion.p variants={enter}>Find buyer problems you can solve, shape an offer around the evidence, and decide what to build first.</motion.p>
+            <motion.div className="hero-actions flex flex-wrap justify-center gap-2.5" variants={enter}>
               <Link href="/app" className="button button-primary">Start an analysis</Link>
               <a href="#evidence" className="button button-outline">Explore an example</a>
-            </div>
+            </motion.div>
           </motion.div>
 
-          <motion.div id="evidence" className="hero-demo" initial={reducedMotion ? false : { y: 16 }} animate={{ y: 0 }} transition={{ duration: reducedMotion ? 0 : 0.52, delay: reducedMotion ? 0 : 0.08, ease: "easeOut" }}>
+          <motion.div id="evidence" className="hero-demo" initial={reducedMotion ? false : { opacity: 0.55, y: 24 }} animate={enter.to} transition={{ duration: reducedMotion ? 0 : 0.58, delay: reducedMotion ? 0 : 0.18, ease: "easeOut" }}>
             <div className="demo-caption"><span>Example opportunity</span><strong>Client onboarding for small agencies</strong></div>
             <EvidencePreview reduce={reducedMotion} />
           </motion.div>
         </div>
       </section>
 
-      <section className="section shell workflow" id="workflow" aria-labelledby="workflow-title">
-        <div className="workflow-intro" data-reveal>
-          <h2 id="workflow-title">Build the case for your offer.</h2>
-          <p>Follow the research from founder fit to a problem worth testing.</p>
-          <a className="button button-outline" href="/learning"><BookOpen size={17} /> Explore the learning module</a>
-        </div>
-        <ol className="workflow-list" data-reveal>{steps.map(({ icon: Icon, title, text }) => <li key={title}>
-          <span className="workflow-icon"><Icon size={22} /></span><div><h3>{title}</h3><p>{text}</p></div>
-        </li>)}</ol>
-      </section>
+      <WorkflowShowcase reduce={reducedMotion} />
 
-      <section className="decision" aria-labelledby="decision-title">
+      <section className="decision" id="decision" aria-labelledby="decision-title">
         <div className="shell decision-inner">
           <div data-reveal>
             <h2 id="decision-title">Put your next decision in writing.</h2>
@@ -157,19 +270,22 @@ export default function Landing() {
         </div>
       </section>
 
-      <section className="section shell faq" aria-labelledby="faq-title">
+      <section className="section shell faq" id="faq" aria-labelledby="faq-title">
         <div data-reveal><CircleHelp size={27} className="faq-icon" /><h2 id="faq-title">Before you start</h2></div>
         <div data-reveal>{questions.map(([question, answer]) => <details key={question}>
           <summary>{question}<ChevronDown size={19} /></summary><p>{answer}</p>
         </details>)}</div>
       </section>
+
+      <section className="closing" aria-labelledby="closing-title">
+        <div className="shell closing-inner" data-reveal>
+          <h2 id="closing-title">Find the first idea worth your time.</h2>
+          <p>Bring your skills and constraints. Start with one market to explore.</p>
+          <Link href="/app" className="button button-light">Start an analysis</Link>
+        </div>
+      </section>
     </main>
 
-    <footer className="footer">
-      <div className="shell footer-inner">
-        <div><Brand /><p>Agentic Entrepreneur OS · FAST NUCES Karachi FYP</p></div>
-        <div className="footer-links"><a href="#workflow">Workflow</a><a href="/learning">Learning module</a><Link href="/app">Workspace</Link></div>
-      </div>
-    </footer>
+    <SiteFooter />
   </div>;
 }
