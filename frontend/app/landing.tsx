@@ -178,12 +178,13 @@ export function SiteHeader({ reduce = false, isLanding = true }: { reduce?: bool
           </button>
           <div id={`nav-panel-${index}`} hidden={group !== index}>
             {group === index && <motion.div className="nav-panel" initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduce ? 0 : 0.16 }}>
-              {links.map(({ icon: Icon, href, title, text }) => <a className="nav-panel-link" href={sectionHref(href, isLanding)} key={href} onClick={close}>
+              {links.filter(({ href }) => href !== "#workflow").map(({ icon: Icon, href, title, text }) => <a className="nav-panel-link" href={sectionHref(href, isLanding)} key={href} onClick={close}>
                 <span className="nav-panel-icon"><Icon size={18} /></span><span><strong>{title}</strong><small>{text}</small></span>
               </a>)}
             </motion.div>}
           </div>
         </div>)}
+        <a className="nav-section-link" href={sectionHref("#workflow", isLanding)} onClick={close}>How it works</a>
       </div>
       <div className="nav-actions">
         <a href={sectionHref("#evidence", isLanding)} className="button button-soft button-small nav-preview" onClick={close}>View example</a>
