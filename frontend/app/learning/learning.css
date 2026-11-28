@@ -1,10 +1,12 @@
 .learning-hero {
   padding: clamp(46px, 7vw, 94px) 0;
-  border-bottom: 1px solid #ecdcd5;
-  background: radial-gradient(ellipse at 70% 100%, #f6c2b1, transparent 70%), #faf3ef;
+  border-bottom: 1px solid var(--border);
+  background:
+    radial-gradient(ellipse 68% 65% at 53% 115%, #f6cbb9, transparent 80%),
+    var(--bg);
 }
 .learning-hero .shell { max-width: 57rem; text-align: center; }
-.learning-kicker { color: #78373c; font-size: var(--text-control); font-weight: 700; }
+.learning-kicker { color: var(--muted); font-size: var(--text-control); font-weight: 700; }
 .learning-hero h1 {
   margin: 14px auto 18px;
   font-size: var(--type-title);
@@ -23,7 +25,7 @@
 .lesson-sidebar { position: sticky; top: 89px; display: grid; gap: 14px; }
 .lesson-sidebar nav, .study-timer {
   border: 1px solid var(--border);
-  background: #fffdfb;
+  background: var(--panel);
   padding: 12px;
   border-radius: 13px;
 }
@@ -35,7 +37,7 @@
   color: var(--muted);
   font-size: var(--text-control);
 }
-.lesson-sidebar nav a:hover { background: #f8eae3; color: var(--text); }
+.lesson-sidebar nav a:hover { background: #f0ebe8; color: var(--text); }
 .study-timer h2 { display: flex; align-items: center; gap: 7px; }
 .study-timer h2 svg { flex-shrink: 0; }
 .study-time { margin: 9px 0 13px; font-size: 30px; font-weight: 640; font-variant-numeric: tabular-nums; letter-spacing: -.045em; }
@@ -62,21 +64,21 @@
   place-items: center;
   align-self: start;
   min-height: 29px;
-  background: #f8e6de;
+  background: #f2ebe7;
   border-radius: 7px;
   color: #78373c;
   font-size: 12px;
   font-weight: 750;
 }
 .lesson-markets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.lesson-market { padding: 15px; border: 1px solid var(--border); background: #fffdfb; border-radius: 12px; }
+.lesson-market { padding: 15px; border: 1px solid var(--border); background: var(--panel); border-radius: 12px; }
 .lesson-market h3 { margin: 0 0 9px; font-size: 18px; }
 .lesson-market ul { padding-left: 17px; list-style: disc; }
 .lesson-section blockquote { margin-top: 15px; padding: 15px; border-left: 3px solid #b66f65; background: #fbede6; border-radius: 0 9px 9px 0; }
-.recall-deck { margin-top: 14px; padding: 15px; border: 1px solid #e9d9d1; background: #faf1ec; border-radius: 14px; }
+.recall-deck { margin-top: 14px; padding: 15px; border: 1px solid #e9d9d1; background: #f8eeea; border-radius: 14px; }
 .recall-progress, .recall-controls { display: flex; align-items: center; justify-content: space-between; gap: 7px; flex-wrap: wrap; }
 .recall-progress { margin-bottom: 10px; font-size: var(--text-control); color: var(--muted); }
-.recall-card { min-height: 182px; padding: clamp(14px, 4vw, 25px); border: 1px solid var(--border); background: #fffdfb; border-radius: 11px; }
+.recall-card { min-height: 182px; padding: clamp(14px, 4vw, 25px); border: 1px solid var(--border); background: var(--panel); border-radius: 11px; }
 .recall-label { color: var(--muted); font-size: var(--text-caption); font-weight: 650; }
 .recall-card h3 { margin: 8px 0 14px; font-size: 20px; line-height: 1.28; letter-spacing: -.02em; }
 .recall-answer { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }

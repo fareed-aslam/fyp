@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Landing from "./landing";
+import Landing from "../features/landing/landing";
 
 export const metadata: Metadata = process.env.SITE_URL
   ? { alternates: { canonical: "/" } }

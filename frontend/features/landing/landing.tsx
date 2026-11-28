@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { SiteFooter, SiteHeader } from "../../components/site-shell";
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { BookOpen, BriefcaseBusiness, Check, ChevronDown, CircleHelp, Compass, FileText, Layers3, Menu, MessageSquare, PanelTop, Search, Star, X } from "lucide-react";
+import { BriefcaseBusiness, Check, ChevronDown, CircleHelp, Compass, FileText, Layers3, MessageSquare, PanelTop, Search, Star } from "lucide-react";
 
 const signals = [
   { icon: MessageSquare, type: "Forum", title: "Intake lives in email", color: "peach", phase: "Before the handoff", note: "Project details arrive across separate threads. The account lead has to pull them together before work can start.", implication: "Give the buyer a single intake checklist before kickoff." },
@@ -35,22 +36,6 @@ const steps = [
   },
 ];
 
-const productLinks = [
-  { icon: PanelTop, href: "#evidence", title: "Product preview", text: "Explore a sample buyer signal." },
-  { icon: Layers3, href: "#workflow", title: "How it works", text: "Follow the research from skills to offer." },
-  { icon: FileText, href: "#decision", title: "Founder memo", text: "See how the approval checkpoint works." },
-];
-
-const resourceLinks = [
-  { icon: BookOpen, href: "/learning", title: "Learning module", text: "Learn how to frame a business opportunity." },
-  { icon: CircleHelp, href: "#faq", title: "FAQ", text: "Find out what to bring to your first run." },
-];
-
-const navGroups = [
-  { label: "Product", links: productLinks },
-  { label: "Resources", links: resourceLinks },
-];
-
 const enter = {
   from: { opacity: 0.6, y: 14 },
   to: { opacity: 1, y: 0 },
@@ -61,10 +46,6 @@ const questions = [
   ["Where does the evidence come from?", "The current pipeline retrieves from a seeded corpus spanning forums, product reviews, job postings, and industry reports. Coverage varies by category."],
   ["When do I get the Founder Decision Memo?", "After reviewing the analysis, eligible users can confirm the checkpoint. The pipeline then generates the memo with trade-offs and a suggested next step."],
 ];
-
-export function Brand() {
-  return <Link href="/" className="brand"><span className="brand-mark"><Compass size={17} strokeWidth={2.25} /></span><span>Agentic OS</span></Link>;
-}
 
 function EvidencePreview({ reduce }: { reduce: boolean }) {
   const [active, setActive] = useState(0);
@@ -131,83 +112,6 @@ function WorkflowShowcase({ reduce }: { reduce: boolean }) {
       </motion.div>
     </div>
   </section>;
-}
-
-function sectionHref(href: string, isLanding: boolean) {
-  return !isLanding && href.startsWith("#") ? `/${href}` : href;
-}
-
-export function SiteHeader({ reduce = false, isLanding = true }: { reduce?: boolean; isLanding?: boolean }) {
-  const menuButton = useRef<HTMLButtonElement>(null);
-  const groupButtons = useRef<(HTMLButtonElement | null)[]>([]);
-  const [menu, setMenu] = useState(false);
-  const [group, setGroup] = useState<number>();
-  const [compact, setCompact] = useState(false);
-
-  useEffect(() => {
-    const measure = () => setCompact(window.scrollY > 96);
-    measure();
-    window.addEventListener("scroll", measure, { passive: true });
-    return () => window.removeEventListener("scroll", measure);
-  }, []);
-
-  function close() {
-    setGroup(undefined);
-    setMenu(false);
-  }
-
-  return <header className="site-header" data-compact={compact}>
-    <nav className="shell nav-inner" aria-label="Main navigation" onBlur={(event) => {
-      if (!event.currentTarget.contains(event.relatedTarget)) close();
-    }} onKeyDown={(event) => {
-      if (event.key !== "Escape") return;
-      if (group !== undefined) {
-        setGroup(undefined);
-        groupButtons.current[group]?.focus();
-      } else if (menu) {
-        close();
-        menuButton.current?.focus();
-      }
-    }}>
-      <Brand />
-      <button ref={menuButton} className="menu-btn" type="button" aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} aria-controls="site-links" onClick={() => { setGroup(undefined); setMenu(!menu); }}>{menu ? <X size={21} /> : <Menu size={21} />}</button>
-      <div id="site-links" className={`nav-links ${menu ? "is-open" : ""}`}>
-        {navGroups.map(({ label, links }, index) => <div className="nav-group" key={label}>
-          <button ref={(element) => { groupButtons.current[index] = element; }} type="button" className="nav-trigger" aria-expanded={group === index} aria-controls={`nav-panel-${index}`} onClick={() => setGroup(group === index ? undefined : index)}>
-            {label} <ChevronDown size={14} aria-hidden="true" />
-          </button>
-          <div id={`nav-panel-${index}`} hidden={group !== index}>
-            {group === index && <motion.div className="nav-panel" initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduce ? 0 : 0.16 }}>
-              {links.filter(({ href }) => href !== "#workflow").map(({ icon: Icon, href, title, text }) => <a className="nav-panel-link" href={sectionHref(href, isLanding)} key={href} onClick={close}>
-                <span className="nav-panel-icon"><Icon size={18} /></span><span><strong>{title}</strong><small>{text}</small></span>
-              </a>)}
-            </motion.div>}
-          </div>
-        </div>)}
-        <a className="nav-section-link" href={sectionHref("#workflow", isLanding)} onClick={close}>How it works</a>
-      </div>
-      <div className="nav-actions">
-        <a href={sectionHref("#evidence", isLanding)} className="button button-soft nav-preview" onClick={close}>View example</a>
-        <Link href="/app" className="button button-primary nav-cta" aria-label="Open workspace"><span><span className="nav-cta-verb">Open </span>workspace</span></Link>
-      </div>
-    </nav>
-  </header>;
-}
-
-export function SiteFooter({ isLanding = true }: { isLanding?: boolean } = {}) {
-  return <footer className="footer">
-    <div className="shell footer-inner" data-reveal>
-      <div className="footer-brand"><Brand /><p>Opportunity discovery for early-stage founders.</p></div>
-      <nav className="footer-nav" aria-label="Footer navigation">
-        {navGroups.map(({label, links}) => <div className="footer-group" key={label}>
-          <strong>{label}</strong>
-          {links.map(({href, title}) => <a href={sectionHref(href, isLanding)} key={href}>{title}</a>)}
-        </div>)}
-        <div className="footer-group"><strong>Get started</strong><Link href="/app">Founder workspace</Link></div>
-      </nav>
-    </div>
-    <div className="shell footer-base"><span>Agentic Entrepreneur OS</span><span>FAST NUCES Karachi &middot; Final Year Project</span></div>
-  </footer>;
 }
 
 export default function Landing() {

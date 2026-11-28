@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Brand } from "../landing";
-import Workspace from "./workspace";
+import { Brand } from "../../../components/site-shell";
+import Workspace from "../../../features/workspace/workspace";
 
 export const metadata: Metadata = {
   title: "Founder Workspace | Agentic Entrepreneur OS",

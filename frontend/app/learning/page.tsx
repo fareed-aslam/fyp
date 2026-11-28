@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SiteFooter, SiteHeader } from "../landing";
+import { SiteFooter, SiteHeader } from "../../components/site-shell";
 import Lesson from "./lesson";
 import { RecallTimer } from "./study-tools";
 import "./learning.css";
