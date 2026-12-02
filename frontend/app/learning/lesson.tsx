@@ -1,4 +1,5 @@
-import { RecallDeck, RecallTimer } from "./study-tools";
+import { RecallDeck } from "../../features/learning/recall-deck";
+import { RecallTimer } from "./study-tools";
 
 export default function Lesson() {
   return <article className="lesson-content">

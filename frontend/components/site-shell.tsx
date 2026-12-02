@@ -8,11 +8,16 @@ import { ChevronDown, ChevronRight, Compass, Menu, X } from "lucide-react";
 const productLinks = [
   { href: "#evidence", title: "Product preview", text: "Explore a buyer signal" },
   { href: "#workflow", title: "How it works", text: "From skills to an offer" },
+  { href: "#capabilities", title: "Capabilities", text: "See what each stage produces" },
   { href: "#decision", title: "Founder memo", text: "Review the checkpoint" },
+  { href: "#research-example", title: "Sample opportunity", text: "From buyer evidence to a pilot" },
+  { href: "#run-guide", title: "First analysis", text: "Prepare the inputs for a run" },
 ];
 
 const resourceLinks = [
-  { href: "/learning", title: "Learning module", text: "Explore the lesson and flashcards" },
+  { href: "/learning", title: "Learning module", text: "Read the full lesson" },
+  { href: "/learning#recall", title: "Flashcards & timer", text: "Practice active recall" },
+  { href: "/learning#journal", title: "Journal exercise", text: "Apply the framework" },
   { href: "#faq", title: "FAQ", text: "Prepare for your first run" },
 ];
 
@@ -22,8 +27,8 @@ const navGroups = [
 ];
 
 const productTopics = [
-  { label: "Opportunity discovery", summary: "Find buyer problems", links: [productLinks[0], productLinks[1]] },
-  { label: "Founder workspace", summary: "Run an analysis", links: [productLinks[2], { title: "Open workspace", text: "Enter skills and constraints", href: "/app" }] },
+  { label: "Opportunity discovery", summary: "Find buyer problems", links: [productLinks[0], productLinks[2], productLinks[4], productLinks[1]] },
+  { label: "Founder workspace", summary: "Run an analysis", links: [productLinks[3], productLinks[5], { title: "Open workspace", text: "Enter skills and constraints", href: "/app" }] },
 ];
 
 export function Brand() {
@@ -121,16 +126,16 @@ export function SiteHeader({ reduce = false, isLanding = true }: { reduce?: bool
 
 export function SiteFooter({ isLanding = true }: { isLanding?: boolean } = {}) {
   return <footer className="footer">
-    <div className="shell footer-inner" data-reveal>
-      <div className="footer-brand"><Brand /><p>Opportunity discovery for early-stage founders.</p></div>
+    <div className="shell footer-inner" data-reveal-group>
+      <div className="footer-brand" data-reveal-item><Brand /><p>Opportunity discovery for early-stage founders.</p></div>
       <nav className="footer-nav" aria-label="Footer navigation">
-        {navGroups.map(({label, links}) => <div className="footer-group" key={label}>
+        {navGroups.map(({label, links}) => <div className="footer-group" key={label} data-reveal-item>
           <strong>{label}</strong>
           {links.map(({href, title}) => <a href={sectionHref(href, isLanding)} key={href}>{title}</a>)}
         </div>)}
-        <div className="footer-group"><strong>Get started</strong><Link href="/app">Founder workspace</Link></div>
+        <div className="footer-group" data-reveal-item><strong>Get started</strong><Link href="/app">Founder workspace</Link></div>
       </nav>
     </div>
-    <div className="shell footer-base"><span>Agentic Entrepreneur OS</span><span>FAST NUCES Karachi &middot; Final Year Project</span></div>
+    <div className="shell footer-base" data-reveal="end"><span>Agentic Entrepreneur OS</span><span>FAST NUCES Karachi &middot; Final Year Project</span></div>
   </footer>;
 }
